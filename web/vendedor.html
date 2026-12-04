@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Minha área · Protótipo</title>
+  <link rel="stylesheet" href="/style.css">
+  <style>
+    .grande { font-size: 34px; font-weight: 700; line-height: 1.1; }
+    .grande small { font-size: 16px; font-weight: 400; }
+    .barra.alta { height: 10px; margin: 10px 0 6px; }
+    .campanha.batida { border-color: #9fd3b8; background: #eef8f2; }
+    .campanha .premio { font-size: 14px; margin-top: 4px; }
+    .ok { color: var(--destaque); font-weight: 700; }
+    .rk { display: flex; justify-content: space-between; padding: 7px 0; border-top: 1px solid var(--linha); font-size: 14px; }
+    .rk:first-of-type { border-top: 0; }
+    .rk.eu { font-weight: 700; }
+    .contou { font-size: 13px; margin-top: 4px; }
+    .contou.zero { color: var(--suave); }
+    .erro-area { padding: 40px 16px; text-align: center; color: var(--suave); }
+  </style>
+</head>
+<body>
+  <div class="faixa">PROTÓTIPO · dados de demonstração</div>
+  <header>
+    <div>
+      <h1 id="nome">Carregando…</h1>
+      <div class="sub" id="loja"></div>
+    </div>
+  </header>
+  <main id="conteudo"></main>
+
+  <script>
+    const token = location.pathname.split('/').pop();
+    const $ = (s) => document.querySelector(s);
+    const esc = (t) => String(t ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+    const pct = (a, b) => Math.min(100, Math.round((a / b) * 100));
+
+    async function carregar() {
+      let d;
+      try {
+        const r = await fetch(`/api/vendedor/${token}`);
+        d = await r.json();
+        if (!r.ok) { $('#nome').textContent = 'Minha área'; $('#conteudo').innerHTML = `<p class="erro-area">${esc(d.erro)}</p>`; return; }
+      } catch { return; }
+
+      $('#nome').textContent = d.nome;
+      $('#loja').textContent = d.loja;
+
+      if (d.status !== 'ativo') {
+        $('#conteudo').innerHTML = `<div class="cartao alerta"><h2>Aguardando aprovação</h2><p>O gerente da loja ainda não aprovou seu cadastro.</p></div>`;
+        return;
+      }
+
+      const falta = Math.max(0, d.meta.alvo - d.meta.feito);
+      const c = d.campanha;
+      $('#conteudo').innerHTML = `
+        <div class="cartao">
+          <h2>Meta da semana</h2>
+          <div class="grande">${d.meta.feito} <small>de ${d.meta.alvo} produtos Integral</small></div>
+          <div class="barra alta"><i style="width:${pct(d.meta.feito, d.meta.alvo)}%"></i></div>
+          <div class="status">${falta ? `Faltam ${falta} produtos` : '<span class="ok">Meta batida!</span>'} · ${d.posicao}º lugar na loja</div>
+        </div>
+
+        <div class="cartao campanha ${c.batida ? 'batida' : ''}">
+          <h2>${esc(c.nome)}</h2>
+          <div class="grande">${c.feito} <small>de ${c.alvo} creatinas</small></div>
+          <div class="barra alta"><i style="width:${pct(c.feito, c.alvo)}%"></i></div>
+          <div class="premio">${c.batida ? `<span class="ok">Campanha batida:</span> ${esc(c.premio)} é seu!` : `Prêmio: ${esc(c.premio)}`}</div>
+        </div>
+
+        <div class="cartao">
+          <h2>Ranking da loja</h2>
+          ${d.ranking.map((r) => `<div class="rk ${r.eu ? 'eu' : ''}"><span>${r.posicao}º ${esc(r.nome)}</span><span>${r.unidades}</span></div>`).join('')}
+        </div>
+
+        <div class="cartao">
+          <h2>Minhas notas</h2>
+          ${d.notas.length ? d.notas.map((n) => `<div class="nota">
+            <div class="topo"><span class="quem">Nota ${esc(n.numero)}</span><span>${esc(n.quando)}</span></div>
+            <ul>${n.itens.map((i) => `<li class="${i.integral ? '' : 'outra'}"><span>${i.qtd}x ${esc(i.nome)} <small class="marca">${i.integral ? '' : esc(i.marca)}</small></span></li>`).join('')}</ul>
+            <div class="contou ${n.contou ? '' : 'zero'}">${n.contou ? `<span class="ok">+${n.contou}</span> na meta` : 'Não contou: nenhum produto Integral'}</div>
+          </div>`).join('') : '<p class="dica">Nenhuma nota ainda. Mande a foto do QR do cupom no bot.</p>'}
+        </div>`;
+    }
+    carregar();
+    setInterval(carregar, 3000);
+  </script>
+</body>
+</html>

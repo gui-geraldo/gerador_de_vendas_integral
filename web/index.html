@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Protótipo · Agente Instigador de Vendas</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="faixa">PROTÓTIPO · dados de demonstração</div>
+
+  <header>
+    <div>
+      <h1 id="titulo">Carregando…</h1>
+      <div class="sub" id="pessoa"></div>
+    </div>
+    <label class="visao">Ver como
+      <select id="visao"></select>
+    </label>
+  </header>
+
+  <nav class="abas">
+    <button data-aba="vendas" class="ativa">Vendas</button>
+    <button data-aba="vendedores">Vendedores</button>
+    <button data-aba="conversas">Conversas</button>
+  </nav>
+
+  <main>
+    <section id="aba-vendas"></section>
+
+    <section id="aba-vendedores" hidden>
+      <form id="form-vendedor" class="cartao">
+        <h2>Pré-cadastrar vendedor</h2>
+        <p class="dica">Com o telefone cadastrado, o vendedor entra direto no bot, sem pedir CNPJ.</p>
+        <input name="nome" placeholder="Nome completo" autocomplete="off">
+        <input name="telefone" placeholder="Telefone com DDD" inputmode="tel" autocomplete="off">
+        <select name="lojaId" id="form-loja"></select>
+        <button type="submit">Cadastrar</button>
+        <div class="msg" id="form-msg"></div>
+      </form>
+      <div id="lista-vendedores"></div>
+    </section>
+
+    <section id="aba-conversas" hidden></section>
+  </main>
+
+  <footer>
+    <a href="/cupons" target="_blank">Cupons para imprimir</a>
+    <a id="visao-vendedor" href="#" target="_blank">Visão do vendedor</a>
+    <span id="bot"></span>
+    <button id="zerar" class="link">Zerar demo</button>
+    <div id="cnpjs" class="cnpjs"></div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

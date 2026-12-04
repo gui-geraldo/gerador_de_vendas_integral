@@ -1,0 +1,100 @@
+{
+  "programa": {
+    "periodo": "esta semana",
+    "metaSemanal": 15,
+    "campanha": {
+      "nome": "Campanha Creatina",
+      "alvo": 5,
+      "categoria": "creatina",
+      "premio": "vale-churrasco de R$ 150"
+    }
+  },
+  "produtos": [
+    { "id": "p1", "nome": "Creatina 300g", "marca": "Integralmedica", "integral": true, "categoria": "creatina", "sugerido": 99.9 },
+    { "id": "p2", "nome": "Whey Protein 900g", "marca": "Integralmedica", "integral": true, "categoria": "whey", "sugerido": 149.9 },
+    { "id": "p3", "nome": "Pré-treino 300g", "marca": "Integralmedica", "integral": true, "categoria": "pretreino", "sugerido": 119.9 },
+    { "id": "p4", "nome": "BCAA 120 cápsulas", "marca": "Integralmedica", "integral": true, "categoria": "bcaa", "sugerido": 69.9 },
+    { "id": "p5", "nome": "Barra de proteína cx 12", "marca": "Integralmedica", "integral": true, "categoria": "barra", "sugerido": 89.9 },
+    { "id": "c1", "nome": "Whey Protein 900g", "marca": "Marca B", "integral": false, "categoria": "whey", "sugerido": 139.9 },
+    { "id": "c2", "nome": "Creatina 300g", "marca": "Marca C", "integral": false, "categoria": "creatina", "sugerido": 89.9 },
+    { "id": "c3", "nome": "Pré-treino 300g", "marca": "Marca B", "integral": false, "categoria": "pretreino", "sugerido": 109.9 }
+  ],
+  "lojas": [
+    { "id": "L1", "nome": "Suplementos Forte", "bairro": "Moema, São Paulo", "cnpjBase": "123456780001", "gerente": "Renata Alves" },
+    { "id": "L2", "nome": "Nutri Center", "bairro": "Pinheiros, São Paulo", "cnpjBase": "234567890001", "gerente": "Marcos Lima" },
+    { "id": "L3", "nome": "Mega Suplementos", "bairro": "Centro, Campinas", "cnpjBase": "345678900001", "gerente": "Paula Souza" },
+    { "id": "L4", "nome": "Corpo em Forma", "bairro": "Centro, Santo André", "cnpjBase": "456789010001", "gerente": "Diego Ramos" }
+  ],
+  "vendedores": [
+    { "id": "v1", "nome": "Bruno Costa", "lojaId": "L1", "telefone": "(11) 90000-0001" },
+    { "id": "v2", "nome": "Juliana Reis", "lojaId": "L1", "telefone": "(11) 90000-0002" },
+    { "id": "v3", "nome": "Felipe Nunes", "lojaId": "L2", "telefone": "(11) 90000-0003" },
+    { "id": "v4", "nome": "Ana Prado", "lojaId": "L2", "telefone": "(11) 90000-0004" },
+    { "id": "v5", "nome": "Rafael Dias", "lojaId": "L3", "telefone": "(19) 90000-0005" },
+    { "id": "v6", "nome": "Camila Torres", "lojaId": "L3", "telefone": "(19) 90000-0006" },
+    { "id": "v7", "nome": "Lucas Mendes", "lojaId": "L4", "telefone": "(11) 90000-0007" },
+    { "id": "v8", "nome": "Bianca Rocha", "lojaId": "L4", "telefone": "(11) 90000-0008" }
+  ],
+  "historico": [
+    { "vendedorId": "v1", "diasAtras": 1, "hora": "10:15", "itens": [["p1", 1, 99.9], ["p2", 1, 149.9]] },
+    { "vendedorId": "v1", "diasAtras": 2, "hora": "17:40", "itens": [["p1", 2, 99.9], ["c1", 1, 139.9]] },
+    { "vendedorId": "v2", "diasAtras": 1, "hora": "14:05", "itens": [["p3", 1, 119.9]] },
+    { "vendedorId": "v2", "diasAtras": 3, "hora": "11:20", "itens": [["p2", 1, 149.9], ["p4", 1, 69.9]] },
+    { "vendedorId": "v1", "diasAtras": 4, "hora": "19:10", "itens": [["p5", 1, 89.9]] },
+    { "vendedorId": "v3", "diasAtras": 1, "hora": "12:30", "itens": [["p1", 1, 109.9], ["c2", 1, 89.9]] },
+    { "vendedorId": "v3", "diasAtras": 2, "hora": "16:00", "itens": [["p2", 2, 159.9]] },
+    { "vendedorId": "v4", "diasAtras": 1, "hora": "18:45", "itens": [["c1", 1, 139.9], ["c3", 1, 109.9]] },
+    { "vendedorId": "v4", "diasAtras": 3, "hora": "10:10", "itens": [["p1", 1, 109.9], ["p3", 1, 124.9]] },
+    { "vendedorId": "v5", "diasAtras": 1, "hora": "09:50", "itens": [["p2", 1, 149.9], ["c1", 1, 134.9]] },
+    { "vendedorId": "v5", "diasAtras": 2, "hora": "15:30", "itens": [["p4", 2, 69.9]] },
+    { "vendedorId": "v6", "diasAtras": 1, "hora": "13:15", "itens": [["c2", 2, 84.9]] },
+    { "vendedorId": "v6", "diasAtras": 4, "hora": "17:20", "itens": [["p1", 1, 99.9], ["p5", 1, 89.9]] },
+    { "vendedorId": "v7", "diasAtras": 1, "hora": "11:00", "itens": [["p1", 2, 94.9], ["p3", 1, 114.9]] },
+    { "vendedorId": "v7", "diasAtras": 2, "hora": "18:30", "itens": [["p1", 1, 94.9]] },
+    { "vendedorId": "v8", "diasAtras": 1, "hora": "16:40", "itens": [["p2", 1, 144.9], ["c3", 1, 109.9]] },
+    { "vendedorId": "v8", "diasAtras": 2, "hora": "10:30", "itens": [["p1", 1, 94.9], ["p4", 1, 69.9]] },
+    { "vendedorId": "v7", "diasAtras": 3, "hora": "20:00", "itens": [["p5", 2, 89.9]] }
+  ],
+  "rupturas": [
+    { "lojaId": "L3", "texto": "Sem venda de Creatina Integral há 4 dias. Concorrente vendeu 2 no mesmo período." },
+    { "lojaId": "L2", "texto": "Pré-treino Integral: 1 venda na semana, abaixo da média das outras lojas." }
+  ],
+  "conversas": [
+    {
+      "vendedorId": "v1",
+      "mensagens": [
+        ["ia", "Bom dia, Bruno! Você está em 3 de 15 produtos na semana. Faltam 3 creatinas para o vale-churrasco.", 1, "08:30"],
+        ["vendedor", "[foto do cupom]", 1, "10:15"],
+        ["ia", "Registrei: 1 Creatina e 1 Whey Integral. Agora faltam só 2 creatinas!", 1, "10:15"],
+        ["vendedor", "o whey de 900g pode tomar antes do treino?", 1, "10:40"],
+        ["ia", "Pode sim. O mais comum é depois do treino, mas antes também funciona. Vale indicar para quem treina cedo e não tomou café.", 1, "10:40"]
+      ]
+    },
+    {
+      "vendedorId": "v4",
+      "mensagens": [
+        ["ia", "Oi, Ana! Essa semana a Nutri Center está em 3º no ranking. Bora puxar a creatina?", 2, "08:30"],
+        ["vendedor", "hoje o movimento ta fraco", 2, "15:02"],
+        ["ia", "Acontece! Dica: quem leva whey costuma precisar de creatina também. Oferece junto no caixa.", 2, "15:02"],
+        ["vendedor", "[foto do cupom]", 1, "18:45"],
+        ["ia", "Essa nota tem só produto de outras marcas, então não conta para a meta. Mas valeu por mandar!", 1, "18:45"]
+      ]
+    },
+    {
+      "vendedorId": "v7",
+      "mensagens": [
+        ["vendedor", "[foto do cupom]", 2, "18:30"],
+        ["ia", "Registrei 1 Creatina Integral. Você está em 1 de 5 na Campanha Creatina.", 2, "18:30"],
+        ["vendedor", "[foto do cupom]", 1, "11:00"],
+        ["ia", "Boa, Lucas! 2 creatinas e 1 pré-treino. Agora são 3 de 5: faltam 2 para o vale-churrasco.", 1, "11:00"]
+      ]
+    }
+  ],
+  "cuponsDemo": [
+    { "numero": 1201, "lojaId": "L1", "rotulo": "Conta 2 creatinas; whey de outra marca vai para a cesta", "itens": [["p1", 2, 99.9], ["c1", 1, 139.9]] },
+    { "numero": 1202, "lojaId": "L1", "rotulo": "Whey + pré-treino Integral", "itens": [["p2", 1, 149.9], ["p3", 1, 119.9]] },
+    { "numero": 1203, "lojaId": "L1", "rotulo": "Só outras marcas: não conta para a meta", "itens": [["c1", 1, 139.9], ["c2", 1, 89.9]] },
+    { "numero": 3310, "lojaId": "L2", "rotulo": "Nota de outra loja: recusada", "itens": [["p1", 1, 109.9], ["p2", 1, 159.9]] },
+    { "numero": 1204, "lojaId": "L1", "rotulo": "3 creatinas: bate a Campanha Creatina", "itens": [["p1", 3, 99.9], ["p2", 1, 149.9]] }
+  ]
+}
