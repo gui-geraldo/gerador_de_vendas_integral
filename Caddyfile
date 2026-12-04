@@ -1,0 +1,25 @@
+{$DOMINIO} {
+	encode gzip
+
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options nosniff
+		X-Frame-Options DENY
+		Referrer-Policy no-referrer
+		-Server
+	}
+
+	# Área do vendedor: aberta (o link do bot já traz a chave dele).
+	@vendedor path /v/* /api/vendedor/* /style.css
+	handle @vendedor {
+		reverse_proxy app:3000
+	}
+
+	# Todo o resto (tela de gestão, cupons, fotos, zerar demo): com senha.
+	handle {
+		basic_auth {
+			{$GESTOR_USUARIO} {$GESTOR_SENHA_HASH}
+		}
+		reverse_proxy app:3000
+	}
+}

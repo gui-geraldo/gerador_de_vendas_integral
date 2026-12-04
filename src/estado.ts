@@ -1,6 +1,7 @@
 // O que muda durante a demo (vendedores criados, notas registradas, mensagens).
 // Fica em data/estado.json; /reset apaga.
 import { randomBytes } from 'node:crypto';
+import { pathToFileURL } from 'node:url';
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 
 export interface VendedorVivo {
@@ -26,8 +27,13 @@ interface Estado {
   chats: Record<string, Chat>;
 }
 
-const ARQUIVO = new URL('../data/estado.json', import.meta.url);
-export const PASTA_FOTOS = new URL('../data/fotos/', import.meta.url);
+// ESTADO_DIR (no Docker: volume /app/vivo) separa o que muda da base estática.
+const PASTA_ESTADO = process.env.ESTADO_DIR
+  ? pathToFileURL((process.env.ESTADO_DIR.endsWith('/') ? process.env.ESTADO_DIR : `${process.env.ESTADO_DIR}/`))
+  : new URL('../data/', import.meta.url);
+mkdirSync(PASTA_ESTADO, { recursive: true });
+const ARQUIVO = new URL('estado.json', PASTA_ESTADO);
+export const PASTA_FOTOS = new URL('fotos/', PASTA_ESTADO);
 
 const vazio = (): Estado => ({ vendedores: [], notas: [], mensagens: [], chats: {} });
 

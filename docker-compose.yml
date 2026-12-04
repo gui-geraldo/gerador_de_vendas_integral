@@ -1,0 +1,53 @@
+# Duas peças:
+# - app: o protótipo. NÃO publica porta nenhuma no servidor; só o caddy fala com ele.
+# - caddy: única porta aberta (80/443). Faz o HTTPS e pede senha na tela de gestão.
+services:
+  app:
+    build: .
+    env_file: .env
+    environment:
+      BASE_URL: https://${DOMINIO}
+    volumes:
+      - vivo:/app/vivo
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    mem_limit: 512m
+    pids_limit: 200
+    restart: unless-stopped
+    networks: [interna]
+
+  caddy:
+    image: caddy:2
+    depends_on: [app]
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      DOMINIO: ${DOMINIO}
+      GESTOR_USUARIO: ${GESTOR_USUARIO}
+      GESTOR_SENHA_HASH: ${GESTOR_SENHA_HASH}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    cap_add:
+      - NET_BIND_SERVICE
+    restart: unless-stopped
+    networks: [interna]
+
+networks:
+  interna:
+
+volumes:
+  vivo:
+  caddy_data:
+  caddy_config:
